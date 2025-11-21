@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop premium perfumes, cosmetics, underwear, lingeries, and fashion essentials at Topsyntoban Venture. Quality products for men, women, and children.">
+    <meta name="keywords" content="shop, perfumes, cosmetics, underwear, lingeries, vests, round neck shirts, tights, leggings, fashion">
+    <meta name="author" content="Topsyntoban Venture - CEO: Tope Oyedele">
+
+    <title>Shop - Topsyntoban Venture | Premium Fashion & Beauty Products</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* Shop Page Specific Styles */
+        .shop-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            padding: 6rem 0 4rem;
+            min-height: calc(100vh - 400px);
+        }
+
+        /* Sidebar Filters */
+        .shop-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .filter-title {
+            font-family: var(--font-heading);
+            font-size: 1.125rem;
+            color: var(--color-navy);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-title i {
+            color: var(--color-gold-primary);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: padding-left 0.2s;
+        }
+
+        .filter-checkbox:hover {
+            padding-left: 0.5rem;
+        }
+
+        .filter-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--color-gold-primary);
+        }
+
+        .filter-checkbox label {
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--color-charcoal);
+        }
+
+        .filter-checkbox input:checked + label {
+            color: var(--color-gold-primary);
+            font-weight: 600;
+        }
+
+        /* Price Range Slider */
+        .price-range-container {
+            padding: 1rem 0;
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-input {
+            flex: 1;
+        }
+
+        .price-input label {
+            font-size: 0.75rem;
+            color: var(--color-grey-medium);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .price-input input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .price-slider {
+            width: 100%;
+            height: 6px;
+            background: #E0E0E0;
+            border-radius: 3px;
+            position: relative;
+            margin: 1rem 0;
+        }
+
+        .price-slider-fill {
+            height: 100%;
+            background: var(--color-gold-primary);
+            border-radius: 3px;
+        }
+
+        .clear-filters-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: transparent;
+            border: 2px solid var(--color-gold-primary);
+            color: var(--color-gold-primary);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .clear-filters-btn:hover {
+            background: var(--color-gold-primary);
+            color: white;
+        }
+
+        /* Shop Content Area */
+        .shop-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--color-grey-medium);
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--color-grey-medium);
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--color-gold-primary);
+        }
+
+        .breadcrumb i {
+            font-size: 0.75rem;
+        }
+
+        .breadcrumb .current {
+            color: var(--color-navy);
+            font-weight: 600;
+        }
+
+        /* Shop Header */
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .shop-header-left h1 {
+            font-size: 2rem;
+            color: var(--color-navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .product-count {
+            font-size: 0.9rem;
+            color: var(--color-grey-medium);
+        }
+
+        .shop-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 0.75rem 2.5rem 0.75rem 1rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            width: 250px;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--color-gold-primary);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-grey-medium);
+        }
+
+        .sort-dropdown {
+            padding: 0.75rem 2.5rem 0.75rem 1rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: white;
+            color: var(--color-charcoal);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: #F5F5F5;
+            padding: 0.25rem;
+            border-radius: 8px;
+        }
+
+        .view-btn {
+            padding: 0.5rem 0.75rem;
+            background: transparent;
+            border: none;
+            color: var(--color-grey-medium);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .view-btn.active {
+            background: var(--color-gold-primary);
+            color: white;
+        }
+
+        .mobile-filter-toggle {
+            display: none;
+        }
+
+        /* Products Grid */
+        .shop-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .shop-products-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .shop-products-grid.list-view .product-card {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .shop-products-grid.list-view .product-image {
+            width: 250px;
+            height: 250px;
+            flex-shrink: 0;
+        }
+
+        .shop-products-grid.list-view .product-info {
+            flex: 1;
+            padding: 1.5rem;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: var(--color-grey-medium);
+            margin-bottom: 1rem;
+        }
+
+        .no-results h3 {
+            color: var(--color-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results p {
+            color: var(--color-grey-medium);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .pagination button {
+            padding: 0.75rem 1rem;
+            border: 2px solid #E0E0E0;
+            background: white;
+            color: var(--color-charcoal);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            border-color: var(--color-gold-primary);
+            color: var(--color-gold-primary);
+        }
+
+        .pagination button.active {
+            background: var(--color-gold-primary);
+            color: white;
+            border-color: var(--color-gold-primary);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .shop-container {
+                grid-template-columns: 250px 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .shop-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .shop-sidebar {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s;
+                overflow-y: auto;
+                padding-top: 80px;
+            }
+
+            .shop-sidebar.active {
+                left: 0;
+            }
+
+            .mobile-filter-toggle {
+                display: block;
+                width: 100%;
+                padding: 1rem;
+                background: var(--color-gold-primary);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                margin-bottom: 1rem;
+            }
+
+            .sidebar-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+                display: none;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .shop-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .shop-controls {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .sort-dropdown {
+                width: 100%;
+            }
+
+            .view-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .shop-products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .shop-products-grid.list-view {
+                grid-template-columns: 1fr;
+            }
+
+            .shop-products-grid.list-view .product-card {
+                flex-direction: column;
+            }
+
+            .shop-products-grid.list-view .product-image {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .shop-products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="index.html">
+                        <h1 class="logo-text">Topsyntoban Venture</h1>
+                        <p class="logo-tagline">Style, Comfort, Confidence</p>
+                    </a>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="nav" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="shop.html" class="nav-link active">Shop</a></li>
+                        <li class="nav-item"><a href="weekly-models.html" class="nav-link">Weekly Models</a></li>
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="shop.html?category=perfumes">Perfumes</a></li>
+                                <li><a href="shop.html?category=cosmetics">Cosmetics</a></li>
+                                <li><a href="shop.html?category=undies">Undies</a></li>
+                                <li><a href="shop.html?category=vests">Vests</a></li>
+                                <li><a href="shop.html?category=round-necks">Round Necks</a></li>
+                                <li><a href="shop.html?category=lingeries">Lingeries</a></li>
+                                <li><a href="shop.html?category=tights">Tights</a></li>
+                                <li><a href="shop.html?category=leggings">Leggings</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Right Side Icons -->
+                <div class="header-icons">
+                    <!-- Social Media Icons -->
+                    <div class="social-icons-header">
+                        <a href="#" class="social-icon" title="Facebook" target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram" target="_blank" rel="noopener">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="TikTok" target="_blank" rel="noopener">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+
+                    <!-- Cart Icon -->
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <span class="hamburger"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Shop Section -->
+    <section class="section">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <span class="current">Shop</span>
+            </nav>
+
+            <!-- Mobile Filter Toggle -->
+            <button class="mobile-filter-toggle" id="mobile-filter-toggle">
+                <i class="fas fa-filter"></i> Filters
+            </button>
+
+            <div class="shop-container">
+                <!-- Sidebar Filters -->
+                <aside class="shop-sidebar" id="shop-sidebar">
+                    <h3 style="font-family: var(--font-heading); color: var(--color-navy); margin-bottom: 1.5rem;">
+                        <i class="fas fa-sliders-h"></i> Filters
+                    </h3>
+
+                    <!-- Category Filter -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">
+                            <i class="fas fa-th-large"></i>
+                            Categories
+                        </h4>
+                        <div class="filter-options" id="category-filters">
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="cat-all" value="all" checked>
+                                <label for="cat-all">All Products</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="cat-perfumes" value="perfumes">
+                                <label for="cat-perfumes">Perfumes</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="cat-cosmetics" value="cosmetics">
+                                <label for="cat-cosmetics">Cosmetics</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="cat-undies" value="undies">
+                                <label for="cat-undies">Undies</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="cat-vests" value="vests">
+                                <label for="cat-vests">Vests</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="cat-round-necks" value="round-necks">
+                                <label for="cat-round-necks">Round Necks</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="cat-lingeries" value="lingeries">
+                                <label for="cat-lingeries">Lingeries</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="cat-tights" value="tights">
+                                <label for="cat-tights">Tights</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="cat-leggings" value="leggings">
+                                <label for="cat-leggings">Leggings</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gender Filter -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">
+                            <i class="fas fa-users"></i>
+                            Gender
+                        </h4>
+                        <div class="filter-options" id="gender-filters">
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="gender-all" value="all" checked>
+                                <label for="gender-all">All</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="gender-men" value="men">
+                                <label for="gender-men">Men</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="gender-women" value="women">
+                                <label for="gender-women">Women</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="gender-children" value="children">
+                                <label for="gender-children">Children</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="gender-unisex" value="unisex">
+                                <label for="gender-unisex">Unisex</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">
+                            <i class="fas fa-tags"></i>
+                            Price Range
+                        </h4>
+                        <div class="price-range-container">
+                            <div class="price-inputs">
+                                <div class="price-input">
+                                    <label>Min (₦)</label>
+                                    <input type="number" id="min-price" value="0" min="0" step="1000">
+                                </div>
+                                <div class="price-input">
+                                    <label>Max (₦)</label>
+                                    <input type="number" id="max-price" value="50000" min="0" step="1000">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Availability Filter -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">
+                            <i class="fas fa-check-circle"></i>
+                            Availability
+                        </h4>
+                        <div class="filter-options">
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="in-stock" value="in-stock" checked>
+                                <label for="in-stock">In Stock Only</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="clear-filters-btn" id="clear-filters">
+                        <i class="fas fa-redo"></i> Clear All Filters
+                    </button>
+                </aside>
+
+                <!-- Shop Content -->
+                <div class="shop-content">
+                    <!-- Shop Header -->
+                    <div class="shop-header">
+                        <div class="shop-header-left">
+                            <h1>Shop All Products</h1>
+                            <p class="product-count" id="product-count">Showing 0 products</p>
+                        </div>
+                        <div class="shop-controls">
+                            <div class="search-box">
+                                <input type="text" id="search-input" placeholder="Search products...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <select class="sort-dropdown" id="sort-select">
+                                <option value="default">Sort by: Default</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name-asc">Name: A to Z</option>
+                                <option value="name-desc">Name: Z to A</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="grid">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button class="view-btn" data-view="list">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="shop-products-grid" id="products-container">
+                        <!-- Products will be loaded here by JavaScript -->
+                    </div>
+
+                    <!-- No Results Message -->
+                    <div class="no-results" id="no-results" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <h3>No Products Found</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                        <button class="btn btn-primary" onclick="document.getElementById('clear-filters').click()">
+                            Clear Filters
+                        </button>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination buttons will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Column 1: Logo & About -->
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h3>Topsyntoban Venture</h3>
+                        <p class="footer-tagline">Style, Comfort, Confidence</p>
+                    </div>
+                    <p class="footer-description">
+                        Your trusted destination for premium perfumes, cosmetics, and fashion essentials. Led by CEO Tope Oyedele, we bring quality and style to every Nigerian family.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link" title="Facebook" target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="footer-social-link" title="Instagram" target="_blank" rel="noopener">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="footer-social-link" title="TikTok" target="_blank" rel="noopener">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="weekly-models.html">Weekly Models</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Categories -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="shop.html?category=perfumes">Perfumes</a></li>
+                        <li><a href="shop.html?category=cosmetics">Cosmetics</a></li>
+                        <li><a href="shop.html?category=undies">Undies</a></li>
+                        <li><a href="shop.html?category=vests">Vests</a></li>
+                        <li><a href="shop.html?category=round-necks">Round Necks</a></li>
+                        <li><a href="shop.html?category=lingeries">Lingeries</a></li>
+                        <li><a href="shop.html?category=tights">Tights</a></li>
+                        <li><a href="shop.html?category=leggings">Leggings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Info -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <a href="https://wa.me/2348023148092">+234 802 314 8092</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone</strong>
+                                <a href="tel:+2348023148092">+234 802 314 8092</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Store Address</strong>
+                                <p>[Store Address - To be updated]</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-tie"></i>
+                            <div>
+                                <strong>CEO</strong>
+                                <p>Tope Oyedele</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2024 Topsyntoban Venture. All rights reserved. | CEO: Tope Oyedele
+                </p>
+                <div class="payment-methods">
+                    <span>We accept:</span>
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp Payments</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/2348023148092?text=Hello%20Topsyntoban%20Venture!%20I'm%20interested%20in%20your%20products."
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener"
+       title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Shop Page JavaScript -->
+    <script>
+        $(document).ready(function() {
+            let currentPage = 1;
+            const productsPerPage = 12;
+            let filteredProducts = [...productsData];
+            let currentView = 'grid';
+
+            // Initialize shop
+            initShop();
+            loadProducts();
+
+            function initShop() {
+                // Mobile filter toggle
+                $('#mobile-filter-toggle, #sidebar-overlay').on('click', function() {
+                    $('#shop-sidebar').toggleClass('active');
+                    $('#sidebar-overlay').toggleClass('active');
+                });
+
+                // View toggle
+                $('.view-btn').on('click', function() {
+                    $('.view-btn').removeClass('active');
+                    $(this).addClass('active');
+                    currentView = $(this).data('view');
+                    $('#products-container').toggleClass('list-view', currentView === 'list');
+                });
+
+                // Filter change handlers
+                $('#category-filters input, #gender-filters input, #in-stock, #min-price, #max-price').on('change input', applyFilters);
+                $('#search-input').on('input', debounceSearch);
+                $('#sort-select').on('change', applySorting);
+                $('#clear-filters').on('click', clearFilters);
+
+                // Check URL parameters
+                checkURLParams();
+            }
+
+            function checkURLParams() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const category = urlParams.get('category');
+
+                if (category) {
+                    // Uncheck "All Products"
+                    $('#cat-all').prop('checked', false);
+                    // Check specific category
+                    $(`#cat-${category}`).prop('checked', true);
+                    // Apply filters
+                    applyFilters();
+                    // Update breadcrumb
+                    updateBreadcrumb(category);
+                }
+            }
+
+            function updateBreadcrumb(category) {
+                const categoryName = formatCategoryName(category);
+                $('.breadcrumb').html(`
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a href="shop.html">Shop</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="current">${categoryName}</span>
+                `);
+                $('.shop-header-left h1').text(categoryName);
+            }
+
+            function applyFilters() {
+                let products = [...productsData];
+
+                // Category filter
+                const selectedCategories = [];
+                $('#category-filters input:checked').each(function() {
+                    const val = $(this).val();
+                    if (val !== 'all') selectedCategories.push(val);
+                });
+                if (selectedCategories.length > 0) {
+                    products = products.filter(p => selectedCategories.includes(p.category));
+                }
+
+                // Gender filter
+                const selectedGenders = [];
+                $('#gender-filters input:checked').each(function() {
+                    const val = $(this).val();
+                    if (val !== 'all') selectedGenders.push(val);
+                });
+                if (selectedGenders.length > 0) {
+                    products = products.filter(p => selectedGenders.includes(p.gender));
+                }
+
+                // Price filter
+                const minPrice = parseInt($('#min-price').val()) || 0;
+                const maxPrice = parseInt($('#max-price').val()) || Infinity;
+                products = products.filter(p => p.price >= minPrice && p.price <= maxPrice);
+
+                // In stock filter
+                if ($('#in-stock').is(':checked')) {
+                    products = products.filter(p => p.inStock === true);
+                }
+
+                // Search filter
+                const searchQuery = $('#search-input').val().toLowerCase().trim();
+                if (searchQuery) {
+                    products = products.filter(p =>
+                        p.name.toLowerCase().includes(searchQuery) ||
+                        p.description.toLowerCase().includes(searchQuery) ||
+                        p.category.toLowerCase().includes(searchQuery)
+                    );
+                }
+
+                filteredProducts = products;
+                currentPage = 1;
+                loadProducts();
+            }
+
+            function applySorting() {
+                const sortValue = $('#sort-select').val();
+                filteredProducts = sortProducts(filteredProducts, sortValue);
+                currentPage = 1;
+                loadProducts();
+            }
+
+            function clearFilters() {
+                // Reset all filters
+                $('#category-filters input, #gender-filters input').prop('checked', false);
+                $('#cat-all, #gender-all').prop('checked', true);
+                $('#min-price').val(0);
+                $('#max-price').val(50000);
+                $('#in-stock').prop('checked', true);
+                $('#search-input').val('');
+                $('#sort-select').val('default');
+
+                // Clear URL parameters
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+                // Reset breadcrumb
+                $('.breadcrumb').html(`
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="current">Shop</span>
+                `);
+                $('.shop-header-left h1').text('Shop All Products');
+
+                applyFilters();
+            }
+
+            const debounceSearch = debounce(applyFilters, 500);
+
+            function loadProducts() {
+                const start = (currentPage - 1) * productsPerPage;
+                const end = start + productsPerPage;
+                const pageProducts = filteredProducts.slice(start, end);
+
+                // Update product count
+                $('#product-count').text(`Showing ${filteredProducts.length} products`);
+
+                // Show/hide no results
+                if (filteredProducts.length === 0) {
+                    $('#products-container').hide();
+                    $('#pagination').hide();
+                    $('#no-results').show();
+                    return;
+                } else {
+                    $('#products-container').show();
+                    $('#pagination').show();
+                    $('#no-results').hide();
+                }
+
+                // Generate product cards
+                const html = pageProducts.map(product => generateProductCard(product, false)).join('');
+                $('#products-container').html(html);
+
+                // Generate pagination
+                generatePagination();
+
+                // Close mobile sidebar
+                $('#shop-sidebar').removeClass('active');
+                $('#sidebar-overlay').removeClass('active');
+            }
+
+            function generatePagination() {
+                const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+
+                if (totalPages <= 1) {
+                    $('#pagination').html('');
+                    return;
+                }
+
+                let html = `
+                    <button ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                `;
+
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                        html += `
+                            <button class="${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">
+                                ${i}
+                            </button>
+                        `;
+                    } else if (i === currentPage - 2 || i === currentPage + 2) {
+                        html += '<button disabled>...</button>';
+                    }
+                }
+
+                html += `
+                    <button ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                `;
+
+                $('#pagination').html(html);
+            }
+
+            window.changePage = function(page) {
+                currentPage = page;
+                loadProducts();
+                $('html, body').animate({ scrollTop: 0 }, 300);
+            };
+        });
+    </script>
+</body>
+</html>

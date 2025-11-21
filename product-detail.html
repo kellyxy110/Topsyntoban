@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product details - Topsyntoban Venture">
+    <title>Product Details - Topsyntoban Venture</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .product-detail-section {
+            padding: 6rem 0 4rem;
+        }
+
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Image Gallery */
+        .product-gallery {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .main-image-container {
+            width: 100%;
+            height: 600px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .thumbnail {
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .thumbnail.active {
+            border-color: var(--color-gold-primary);
+        }
+
+        .thumbnail:hover {
+            border-color: var(--color-gold-primary);
+            opacity: 0.8;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Info */
+        .product-detail-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-category-badge {
+            display: inline-block;
+            background: var(--color-gold-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .product-detail-title {
+            font-size: 2.5rem;
+            color: var(--color-navy);
+            margin-bottom: 1rem;
+        }
+
+        .product-rating-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-detail-price {
+            font-size: 2.5rem;
+            color: var(--color-gold-primary);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-description {
+            line-height: 1.8;
+            color: var(--color-charcoal);
+            margin-bottom: 2rem;
+        }
+
+        /* Selectors */
+        .product-options {
+            margin-bottom: 2rem;
+        }
+
+        .option-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .option-label {
+            font-weight: 600;
+            color: var(--color-navy);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .option-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #E0E0E0;
+            background: white;
+            color: var(--color-charcoal);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .option-btn:hover {
+            border-color: var(--color-gold-primary);
+        }
+
+        .option-btn.active {
+            border-color: var(--color-gold-primary);
+            background: var(--color-gold-primary);
+            color: white;
+        }
+
+        /* Quantity Selector */
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: #F5F5F5;
+            color: var(--color-navy);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: var(--color-gold-primary);
+            color: white;
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            border: none;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .add-to-cart-btn {
+            flex: 2;
+            padding: 1.25rem;
+            background: var(--color-gold-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--color-gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .whatsapp-btn {
+            flex: 1;
+            padding: 1.25rem;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1da851;
+            transform: translateY(-2px);
+        }
+
+        /* Product Meta */
+        .product-meta {
+            border-top: 1px solid #E0E0E0;
+            padding-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .meta-item i {
+            color: var(--color-gold-primary);
+            width: 20px;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        /* Tabs */
+        .product-tabs {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 4rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 2rem;
+            border-bottom: 2px solid #E0E0E0;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 0;
+            background: none;
+            border: none;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-grey-medium);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--color-gold-primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--color-gold-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Related Products */
+        .related-products {
+            padding: 2rem 0;
+        }
+
+        .related-products h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .product-gallery {
+                position: relative;
+                top: 0;
+            }
+
+            .main-image-container {
+                height: 400px;
+            }
+
+            .thumbnail-gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .product-detail-title {
+                font-size: 1.75rem;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .tab-buttons {
+                overflow-x: auto;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1 class="logo-text">Topsyntoban Venture</h1>
+                        <p class="logo-tagline">Style, Comfort, Confidence</p>
+                    </a>
+                </div>
+
+                <nav class="nav" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                        <li class="nav-item"><a href="weekly-models.html" class="nav-link">Weekly Models</a></li>
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="shop.html?category=perfumes">Perfumes</a></li>
+                                <li><a href="shop.html?category=cosmetics">Cosmetics</a></li>
+                                <li><a href="shop.html?category=undies">Undies</a></li>
+                                <li><a href="shop.html?category=vests">Vests</a></li>
+                                <li><a href="shop.html?category=round-necks">Round Necks</a></li>
+                                <li><a href="shop.html?category=lingeries">Lingeries</a></li>
+                                <li><a href="shop.html?category=tights">Tights</a></li>
+                                <li><a href="shop.html?category=leggings">Leggings</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-icons">
+                    <div class="social-icons-header">
+                        <a href="#" class="social-icon" title="Facebook" target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram" target="_blank" rel="noopener">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="TikTok" target="_blank" rel="noopener">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <span class="hamburger"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" id="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="shop.html">Shop</a>
+                <i class="fas fa-chevron-right"></i>
+                <span class="current">Product</span>
+            </nav>
+
+            <!-- Product Detail -->
+            <div class="product-detail-container">
+                <!-- Image Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="" alt="" class="main-image" id="main-image">
+                    </div>
+                    <div class="thumbnail-gallery" id="thumbnail-gallery">
+                        <!-- Thumbnails will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-detail-info" id="product-info">
+                    <!-- Content will be loaded by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="description">Description</button>
+                    <button class="tab-btn" data-tab="details">Additional Details</button>
+                    <button class="tab-btn" data-tab="care">Care Instructions</button>
+                </div>
+
+                <div class="tab-content active" id="tab-description">
+                    <p id="full-description"></p>
+                </div>
+
+                <div class="tab-content" id="tab-details">
+                    <div id="additional-details"></div>
+                </div>
+
+                <div class="tab-content" id="tab-care">
+                    <div id="care-instructions">
+                        <p><strong>General Care:</strong></p>
+                        <ul style="margin-left: 1.5rem; line-height: 2;">
+                            <li>Follow care label instructions</li>
+                            <li>Store in a cool, dry place</li>
+                            <li>Keep away from direct sunlight</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2 class="section-title">You May Also Like</h2>
+                <div class="related-grid" id="related-products">
+                    <!-- Related products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h3>Topsyntoban Venture</h3>
+                        <p class="footer-tagline">Style, Comfort, Confidence</p>
+                    </div>
+                    <p class="footer-description">
+                        Your trusted destination for premium perfumes, cosmetics, and fashion essentials.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="footer-social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="shop.html?category=perfumes">Perfumes</a></li>
+                        <li><a href="shop.html?category=cosmetics">Cosmetics</a></li>
+                        <li><a href="shop.html?category=lingeries">Lingeries</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <a href="https://wa.me/2348023148092">+234 802 314 8092</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-tie"></i>
+                            <div>
+                                <strong>CEO</strong>
+                                <p>Tope Oyedele</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2024 Topsyntoban Venture. All rights reserved. | CEO: Tope Oyedele</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/2348023148092" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Get product ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+
+            if (!productId) {
+                window.location.href = 'shop.html';
+                return;
+            }
+
+            // Load product
+            const product = getProductById(productId);
+            if (!product) {
+                window.location.href = 'shop.html';
+                return;
+            }
+
+            loadProductDetails(product);
+            loadRelatedProducts(product);
+
+            // Tab switching
+            $('.tab-btn').on('click', function() {
+                const tab = $(this).data('tab');
+                $('.tab-btn').removeClass('active');
+                $(this).addClass('active');
+                $('.tab-content').removeClass('active');
+                $(`#tab-${tab}`).addClass('active');
+            });
+
+            let selectedVariant = null;
+            let selectedSize = null;
+            let selectedColor = null;
+            let quantity = 1;
+
+            function loadProductDetails(product) {
+                // Update breadcrumb
+                $('#breadcrumb').html(`
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a href="shop.html">Shop</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a href="shop.html?category=${product.category}">${formatCategoryName(product.category)}</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="current">${product.name}</span>
+                `);
+
+                // Load images
+                const images = product.images || [product.image];
+                $('#main-image').attr('src', images[0]).attr('alt', product.name);
+
+                let thumbnailsHTML = '';
+                images.forEach((img, index) => {
+                    thumbnailsHTML += `
+                        <div class="thumbnail ${index === 0 ? 'active' : ''}" data-index="${index}">
+                            <img src="${img}" alt="${product.name}">
+                        </div>
+                    `;
+                });
+                $('#thumbnail-gallery').html(thumbnailsHTML);
+
+                // Thumbnail click
+                $('.thumbnail').on('click', function() {
+                    const index = $(this).data('index');
+                    $('.thumbnail').removeClass('active');
+                    $(this).addClass('active');
+                    $('#main-image').attr('src', images[index]);
+                });
+
+                // Load product info
+                let variantsHTML = '';
+                if (product.variants && product.variants.length > 0) {
+                    variantsHTML = `
+                        <div class="option-group">
+                            <label class="option-label">Select Variant:</label>
+                            <div class="option-buttons">
+                                ${product.variants.map((v, i) => `
+                                    <button class="option-btn variant-btn ${i === 0 ? 'active' : ''}" data-variant="${v.name}" data-price="${v.price}">
+                                        ${v.name} - ${formatPrice(v.price)}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    selectedVariant = product.variants[0].name;
+                }
+
+                let sizesHTML = '';
+                if (product.sizes && product.sizes.length > 0) {
+                    sizesHTML = `
+                        <div class="option-group">
+                            <label class="option-label">Select Size:</label>
+                            <div class="option-buttons">
+                                ${product.sizes.map((s, i) => `
+                                    <button class="option-btn size-btn ${i === 0 ? 'active' : ''}" data-size="${s}">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    selectedSize = product.sizes[0];
+                }
+
+                let colorsHTML = '';
+                if (product.colors && product.colors.length > 0) {
+                    colorsHTML = `
+                        <div class="option-group">
+                            <label class="option-label">Select Color:</label>
+                            <div class="option-buttons">
+                                ${product.colors.map((c, i) => `
+                                    <button class="option-btn color-btn ${i === 0 ? 'active' : ''}" data-color="${c}">
+                                        ${c}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    selectedColor = product.colors[0];
+                }
+
+                const infoHTML = `
+                    <span class="product-category-badge">${formatCategoryName(product.category)}</span>
+                    <h1 class="product-detail-title">${product.name}</h1>
+                    <div class="product-rating-section">
+                        <div class="product-rating">${generateStarRating(product.rating)}</div>
+                        <span>(${product.reviews} reviews)</span>
+                    </div>
+                    <p class="product-detail-price" id="product-price">${formatPrice(product.price)}</p>
+                    <p class="product-description">${product.description}</p>
+
+                    <div class="product-options">
+                        ${variantsHTML}
+                        ${sizesHTML}
+                        ${colorsHTML}
+                    </div>
+
+                    <div class="quantity-selector">
+                        <label class="option-label">Quantity:</label>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="qty-minus"><i class="fas fa-minus"></i></button>
+                            <input type="number" class="quantity-input" id="quantity" value="1" min="1">
+                            <button class="quantity-btn" id="qty-plus"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" id="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="whatsapp-btn" onclick="window.open('https://wa.me/2348023148092?text=Hi, I\'m interested in ${encodeURIComponent(product.name)}', '_blank')">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="meta-label">Availability:</span>
+                            <span>${product.inStock ? 'In Stock' : 'Out of Stock'}</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span class="meta-label">Category:</span>
+                            <span>${formatCategoryName(product.category)}</span>
+                        </div>
+                        ${product.gender ? `
+                        <div class="meta-item">
+                            <i class="fas fa-user"></i>
+                            <span class="meta-label">Gender:</span>
+                            <span>${product.gender.charAt(0).toUpperCase() + product.gender.slice(1)}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+
+                $('#product-info').html(infoHTML);
+                $('#full-description').text(product.description);
+
+                // Additional details
+                let detailsHTML = '<ul style="margin-left: 1.5rem; line-height: 2;">';
+                if (product.ingredients) detailsHTML += `<li><strong>Ingredients:</strong> ${product.ingredients}</li>`;
+                if (product.sizes) detailsHTML += `<li><strong>Available Sizes:</strong> ${product.sizes.join(', ')}</li>`;
+                if (product.colors) detailsHTML += `<li><strong>Available Colors:</strong> ${product.colors.join(', ')}</li>`;
+                detailsHTML += '</ul>';
+                $('#additional-details').html(detailsHTML);
+
+                if (product.careInstructions) {
+                    $('#care-instructions').html(`<p>${product.careInstructions}</p>`);
+                }
+
+                // Event handlers
+                $('.variant-btn').on('click', function() {
+                    $('.variant-btn').removeClass('active');
+                    $(this).addClass('active');
+                    selectedVariant = $(this).data('variant');
+                    const price = $(this).data('price');
+                    $('#product-price').text(formatPrice(price));
+                });
+
+                $('.size-btn').on('click', function() {
+                    $('.size-btn').removeClass('active');
+                    $(this).addClass('active');
+                    selectedSize = $(this).data('size');
+                });
+
+                $('.color-btn').on('click', function() {
+                    $('.color-btn').removeClass('active');
+                    $(this).addClass('active');
+                    selectedColor = $(this).data('color');
+                });
+
+                $('#qty-minus').on('click', function() {
+                    const val = parseInt($('#quantity').val());
+                    if (val > 1) $('#quantity').val(val - 1);
+                });
+
+                $('#qty-plus').on('click', function() {
+                    const val = parseInt($('#quantity').val());
+                    $('#quantity').val(val + 1);
+                });
+
+                $('#add-to-cart').on('click', function() {
+                    const qty = parseInt($('#quantity').val());
+                    addToCart(product.id, qty, selectedVariant, selectedSize, selectedColor);
+                });
+            }
+
+            function loadRelatedProducts(currentProduct) {
+                const related = productsData
+                    .filter(p => p.category === currentProduct.category && p.id !== currentProduct.id)
+                    .slice(0, 4);
+
+                const html = related.map(p => generateProductCard(p, false)).join('');
+                $('#related-products').html(html);
+            }
+        });
+    </script>
+</body>
+</html>

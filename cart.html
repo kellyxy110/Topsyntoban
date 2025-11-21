@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shopping Cart - Topsyntoban Venture">
+    <title>Shopping Cart - Topsyntoban Venture</title>
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .cart-section {
+            padding: 6rem 0 4rem;
+            min-height: calc(100vh - 400px);
+        }
+
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+        }
+
+        .cart-items {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #E0E0E0;
+        }
+
+        .cart-header h1 {
+            font-size: 2rem;
+            color: var(--color-navy);
+        }
+
+        .cart-count-badge {
+            background: var(--color-gold-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .cart-item-name {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--color-navy);
+            font-weight: 600;
+        }
+
+        .cart-item-category {
+            font-size: 0.85rem;
+            color: var(--color-grey-medium);
+            text-transform: uppercase;
+        }
+
+        .cart-item-options {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--color-charcoal);
+        }
+
+        .cart-item-option {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .cart-item-option strong {
+            color: var(--color-navy);
+        }
+
+        .cart-item-price {
+            font-size: 1.5rem;
+            color: var(--color-gold-primary);
+            font-weight: 700;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: #F5F5F5;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--color-gold-primary);
+            color: white;
+        }
+
+        .qty-value {
+            width: 50px;
+            text-align: center;
+            font-weight: 600;
+            border: none;
+            background: white;
+        }
+
+        .remove-item {
+            color: #DC3545;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .remove-item:hover {
+            color: #A02634;
+            text-decoration: underline;
+        }
+
+        .cart-item-subtotal {
+            font-size: 1.125rem;
+            color: var(--color-navy);
+            font-weight: 600;
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-cart i {
+            font-size: 5rem;
+            color: var(--color-grey-medium);
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-cart h2 {
+            color: var(--color-navy);
+            margin-bottom: 1rem;
+        }
+
+        .empty-cart p {
+            color: var(--color-grey-medium);
+            margin-bottom: 2rem;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            color: var(--color-navy);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #E0E0E0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .summary-row.total {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #E0E0E0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-navy);
+        }
+
+        .summary-row.total .amount {
+            color: var(--color-gold-primary);
+        }
+
+        .delivery-note {
+            background: #FFF9E6;
+            border-left: 4px solid var(--color-gold-primary);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            color: var(--color-charcoal);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--color-gold-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+        }
+
+        .checkout-btn:hover {
+            background: var(--color-gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--color-gold-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .continue-shopping:hover {
+            color: var(--color-gold-dark);
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                grid-template-columns: 100px 1fr;
+                gap: 1rem;
+            }
+
+            .cart-item-actions {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .order-summary {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1 class="logo-text">Topsyntoban Venture</h1>
+                        <p class="logo-tagline">Style, Comfort, Confidence</p>
+                    </a>
+                </div>
+
+                <nav class="nav" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                        <li class="nav-item"><a href="weekly-models.html" class="nav-link">Weekly Models</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-icons">
+                    <div class="social-icons-header">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <span class="hamburger"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <span class="current">Shopping Cart</span>
+            </nav>
+
+            <div class="cart-container">
+                <!-- Cart Items -->
+                <div class="cart-items">
+                    <div class="cart-header">
+                        <h1>Shopping Cart</h1>
+                        <span class="cart-count-badge" id="cart-items-count">0 items</span>
+                    </div>
+
+                    <div id="cart-items-container">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+
+                    <!-- Empty Cart Message -->
+                    <div class="empty-cart" id="empty-cart" style="display: none;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your Cart is Empty</h2>
+                        <p>Add some products to get started!</p>
+                        <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary" id="order-summary" style="display: none;">
+                    <h3 class="summary-title">Order Summary</h3>
+
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span class="amount" id="subtotal">₦0</span>
+                    </div>
+
+                    <div class="delivery-note">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Delivery:</strong> Delivery charges will be calculated based on your location after you contact us via WhatsApp.
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span class="amount" id="total">₦0</span>
+                    </div>
+
+                    <button class="checkout-btn" onclick="proceedToWhatsAppCheckout()">
+                        <i class="fab fa-whatsapp"></i> Proceed to WhatsApp Checkout
+                    </button>
+
+                    <a href="shop.html" class="continue-shopping">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h3>Topsyntoban Venture</h3>
+                        <p class="footer-tagline">Style, Comfort, Confidence</p>
+                    </div>
+                    <p class="footer-description">Your trusted destination for premium fashion essentials.</p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="footer-social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <a href="https://wa.me/2348023148092">+234 802 314 8092</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2024 Topsyntoban Venture. All rights reserved. | CEO: Tope Oyedele</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2348023148092" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            displayCartItems();
+        });
+
+        function displayCartItems() {
+            const cart = getCart();
+            const $container = $('#cart-items-container');
+            const $emptyCart = $('#empty-cart');
+            const $orderSummary = $('#order-summary');
+
+            if (cart.length === 0) {
+                $container.html('');
+                $emptyCart.show();
+                $orderSummary.hide();
+                $('#cart-items-count').text('0 items');
+                return;
+            }
+
+            $emptyCart.hide();
+            $orderSummary.show();
+            $('#cart-items-count').text(`${cart.length} ${cart.length === 1 ? 'item' : 'items'}`);
+
+            let html = '';
+            cart.forEach(item => {
+                let optionsHTML = '';
+                if (item.selectedVariant) optionsHTML += `<div class="cart-item-option"><strong>Variant:</strong> ${item.selectedVariant}</div>`;
+                if (item.selectedSize) optionsHTML += `<div class="cart-item-option"><strong>Size:</strong> ${item.selectedSize}</div>`;
+                if (item.selectedColor) optionsHTML += `<div class="cart-item-option"><strong>Color:</strong> ${item.selectedColor}</div>`;
+
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <h3 class="cart-item-name">${item.name}</h3>
+                            <p class="cart-item-category">${formatCategoryName(item.category)}</p>
+                            ${optionsHTML ? `<div class="cart-item-options">${optionsHTML}</div>` : ''}
+                            <p class="cart-item-price">${formatPrice(item.price)}</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="item-quantity">
+                                <button class="qty-btn" onclick="updateCartItemQuantity('${item.cartItemId}', ${item.quantity - 1})">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" class="qty-value" value="${item.quantity}" readonly>
+                                <button class="qty-btn" onclick="updateCartItemQuantity('${item.cartItemId}', ${item.quantity + 1})">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <p class="cart-item-subtotal">${formatPrice(item.price * item.quantity)}</p>
+                            <button class="remove-item" onclick="removeFromCart('${item.cartItemId}')">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            $container.html(html);
+
+            // Update order summary
+            const subtotal = getCartSubtotal();
+            $('#subtotal').text(formatPrice(subtotal));
+            $('#total').text(formatPrice(subtotal));
+        }
+
+        // Make function globally available
+        window.displayCartItems = displayCartItems;
+    </script>
+</body>
+</html>

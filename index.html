@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Topsyntoban Venture - Premium perfumes, cosmetics, underwear, vests, round necks, lingeries, tights, and leggings for men, women, and children. Style, Comfort, Confidence  All in One Place.">
+    <meta name="keywords" content="perfumes, cosmetics, underwear, lingeries, vests, round neck shirts, tights, leggings, fashion, Topsyntoban Venture, Tope Oyedele">
+    <meta name="author" content="Topsyntoban Venture - CEO: Tope Oyedele">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Topsyntoban Venture - Style, Comfort, Confidence">
+    <meta property="og:description" content="Discover premium perfumes, cosmetics, and fashion essentials for the whole family">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Topsyntoban Venture">
+
+    <title>Topsyntoban Venture - Style, Comfort, Confidence  All in One Place</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="index.html">
+                        <h1 class="logo-text">Topsyntoban Venture</h1>
+                        <p class="logo-tagline">Style, Comfort, Confidence</p>
+                    </a>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="nav" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                        <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                        <li class="nav-item"><a href="weekly-models.html" class="nav-link">Weekly Models</a></li>
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="shop.html?category=perfumes">Perfumes</a></li>
+                                <li><a href="shop.html?category=cosmetics">Cosmetics</a></li>
+                                <li><a href="shop.html?category=undies">Undies</a></li>
+                                <li><a href="shop.html?category=vests">Vests</a></li>
+                                <li><a href="shop.html?category=round-necks">Round Necks</a></li>
+                                <li><a href="shop.html?category=lingeries">Lingeries</a></li>
+                                <li><a href="shop.html?category=tights">Tights</a></li>
+                                <li><a href="shop.html?category=leggings">Leggings</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Right Side Icons -->
+                <div class="header-icons">
+                    <!-- Social Media Icons -->
+                    <div class="social-icons-header">
+                        <a href="#" class="social-icon" title="Facebook" target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram" target="_blank" rel="noopener">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="TikTok" target="_blank" rel="noopener">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+
+                    <!-- Cart Icon -->
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <span class="hamburger"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">Topsyntoban Venture</h1>
+            <p class="hero-tagline animate-fade-in-delay-1">Style, Comfort, Confidence  All in One Place</p>
+            <p class="hero-subtitle animate-fade-in-delay-2">Discover premium perfumes, cosmetics, and fashion essentials for the whole family</p>
+            <div class="hero-buttons animate-fade-in-delay-3">
+                <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                <a href="weekly-models.html" class="btn btn-secondary">View Weekly Models</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Weekly Models Showcase Section -->
+    <section class="weekly-models-showcase section" id="weekly-showcase">
+        <div class="container">
+            <div class="section-badge">NEW THIS WEEK</div>
+            <div class="section-header">
+                <h2 class="section-title">This Week's Featured Collection</h2>
+                <p class="section-subtitle">Fresh looks, new arrivals, trending styles</p>
+            </div>
+
+            <!-- Model Carousel -->
+            <div class="model-carousel">
+                <div class="carousel-container" id="weekly-carousel">
+                    <!-- Carousel slides will be dynamically generated -->
+                    <div class="carousel-slide active">
+                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&h=800&fit=crop" alt="Weekly Model Showcase 1">
+                        <div class="carousel-overlay">
+                            <h3 class="carousel-caption">Elegance Redefined</h3>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&h=800&fit=crop" alt="Weekly Model Showcase 2">
+                        <div class="carousel-overlay">
+                            <h3 class="carousel-caption">Comfort Meets Style</h3>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1200&h=800&fit=crop" alt="Weekly Model Showcase 3">
+                        <div class="carousel-overlay">
+                            <h3 class="carousel-caption">Confidence in Every Step</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <button class="carousel-control prev" id="carousel-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-control next" id="carousel-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators" id="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+            </div>
+
+            <!-- Featured Products Grid -->
+            <div class="featured-products-grid" id="weekly-featured-products">
+                <!-- Products will be dynamically generated via JavaScript -->
+            </div>
+
+            <div class="section-cta">
+                <a href="weekly-models.html" class="btn btn-primary btn-lg">See Full Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories Section -->
+    <section class="categories-section section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Shop By Category</h2>
+                <p class="section-subtitle">Explore our diverse collection of premium products</p>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card">
+                    <a href="shop.html?category=perfumes">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=600&fit=crop" alt="Perfumes">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Perfumes</h3>
+                            <p class="category-count">25+ items</p>
+                            <span class="category-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <a href="shop.html?category=cosmetics">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop" alt="Cosmetics">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Cosmetics</h3>
+                            <p class="category-count">30+ items</p>
+                            <span class="category-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <a href="shop.html?category=undies">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1617331140180-e8262094733a?w=600&h=600&fit=crop" alt="Underwear">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Undies</h3>
+                            <p class="category-count">40+ items</p>
+                            <span class="category-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <a href="shop.html?category=vests">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=600&fit=crop" alt="Vests">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Vests</h3>
+                            <p class="category-count">35+ items</p>
+                            <span class="category-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <a href="shop.html?category=round-necks">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&h=600&fit=crop" alt="Round Neck Shirts">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Round Necks</h3>
+                            <p class="category-count">28+ items</p>
+                            <span class="category-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <a href="shop.html?category=lingeries">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1616530940355-351fabd9524b?w=600&h=600&fit=crop" alt="Lingeries">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Lingeries</h3>
+                            <p class="category-count">32+ items</p>
+                            <span class="category-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <a href="shop.html?category=tights">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&h=600&fit=crop" alt="Tights">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Tights</h3>
+                            <p class="category-count">22+ items</p>
+                            <span class="category-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <a href="shop.html?category=leggings">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600&h=600&fit=crop" alt="Leggings">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Leggings</h3>
+                            <p class="category-count">26+ items</p>
+                            <span class="category-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products section section-alt" id="featured">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Bestsellers You'll Love</h2>
+                <p class="section-subtitle">Handpicked favorites from across our collection</p>
+            </div>
+
+            <div class="products-grid" id="featured-products">
+                <!-- Products will be dynamically generated via JavaScript -->
+            </div>
+
+            <div class="section-cta">
+                <a href="shop.html" class="btn btn-outline">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us section" id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose Topsyntoban Venture</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="feature-title">Premium Quality Products</h3>
+                    <p class="feature-description">We source only the finest perfumes, cosmetics, and apparel to ensure your complete satisfaction</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3 class="feature-title">Affordable Luxury</h3>
+                    <p class="feature-description">Enjoy premium quality at prices that won't break the bank. Luxury for everyone</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <h3 class="feature-title">Weekly New Arrivals</h3>
+                    <p class="feature-description">Fresh styles and products added every week. Stay ahead of the trends with our latest collections</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="feature-title">Fast WhatsApp Support</h3>
+                    <p class="feature-description">Get instant assistance and complete your purchase seamlessly through WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Snippet Section -->
+    <section class="about-snippet section section-alt" id="about-snippet">
+        <div class="container">
+            <div class="about-content-wrapper">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&h=700&fit=crop" alt="CEO Tope Oyedele - Topsyntoban Venture">
+                </div>
+                <div class="about-content">
+                    <h2 class="section-title">About Topsyntoban Venture</h2>
+                    <p class="about-text">
+                        Founded by <strong>CEO Tope Oyedele</strong>, Topsyntoban Venture was born from a passion for bringing quality, style, and comfort to every Nigerian family. We believe that everyone deserves to look good, feel confident, and express their unique personality through what they wear and how they present themselves.
+                    </p>
+                    <p class="about-text">
+                        From our carefully curated selection of premium perfumes and cosmetics to our comfortable and stylish apparel for men, women, and children, every product in our collection is chosen with you in mind. We're committed to offering the perfect blend of quality, affordability, and style.
+                    </p>
+                    <p class="about-text">
+                        Our weekly model showcases highlight how our products can transform your everyday look into something extraordinary. Join thousands of satisfied customers who trust Topsyntoban Venture for their fashion and beauty needs.
+                    </p>
+                    <a href="about.html" class="btn btn-primary">Learn More About Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <p class="section-subtitle">Real experiences from our valued customers</p>
+            </div>
+
+            <div class="testimonials-carousel">
+                <div class="testimonial-container" id="testimonials-container">
+                    <div class="testimonial-slide active">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "I absolutely love shopping at Topsyntoban Venture! The quality of their perfumes is outstanding, and the WhatsApp ordering process makes everything so convenient. Highly recommended!"
+                            </p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop" alt="Blessing Adeyemi">
+                                <div class="author-info">
+                                    <h4 class="author-name">Blessing Adeyemi</h4>
+                                    <p class="author-location">Lagos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "The lingeries and undies are incredibly comfortable and stylish. I've been a loyal customer for months now. The weekly model showcases help me see exactly how the products look!"
+                            </p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=100&h=100&fit=crop" alt="Chioma Okafor">
+                                <div class="author-info">
+                                    <h4 class="author-name">Chioma Okafor</h4>
+                                    <p class="author-location">Abuja</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "Great products at affordable prices! I bought round necks and vests for my entire family. The quality is top-notch and customer service via WhatsApp is excellent!"
+                            </p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="David Ogunleye">
+                                <div class="author-info">
+                                    <h4 class="author-name">David Ogunleye</h4>
+                                    <p class="author-location">Port Harcourt</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial Controls -->
+                <button class="testimonial-control prev" id="testimonial-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="testimonial-control next" id="testimonial-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <!-- Testimonial Indicators -->
+                <div class="testimonial-indicators" id="testimonial-indicators">
+                    <span class="indicator active" data-testimonial="0"></span>
+                    <span class="indicator" data-testimonial="1"></span>
+                    <span class="indicator" data-testimonial="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Feed Section -->
+    <section class="social-feed section section-alt" id="social">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Follow Our Journey</h2>
+                <p class="section-subtitle">@topsyntobanventure</p>
+            </div>
+
+            <div class="social-grid">
+                <div class="social-item">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&h=400&fit=crop" alt="Instagram Post 1">
+                    <div class="social-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+                <div class="social-item">
+                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop" alt="Instagram Post 2">
+                    <div class="social-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+                <div class="social-item">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=400&fit=crop" alt="TikTok Post 1">
+                    <div class="social-overlay">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                </div>
+                <div class="social-item">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=400&fit=crop" alt="Instagram Post 3">
+                    <div class="social-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+                <div class="social-item">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop" alt="Facebook Post 1">
+                    <div class="social-overlay">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                </div>
+                <div class="social-item">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400&h=400&fit=crop" alt="Instagram Post 4">
+                    <div class="social-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-cta">
+                <p class="social-cta-text">Join our community and stay updated with the latest trends!</p>
+                <div class="social-buttons">
+                    <a href="#" class="btn btn-social facebook" target="_blank" rel="noopener">
+                        <i class="fab fa-facebook-f"></i> Follow on Facebook
+                    </a>
+                    <a href="#" class="btn btn-social instagram" target="_blank" rel="noopener">
+                        <i class="fab fa-instagram"></i> Follow on Instagram
+                    </a>
+                    <a href="#" class="btn btn-social tiktok" target="_blank" rel="noopener">
+                        <i class="fab fa-tiktok"></i> Follow on TikTok
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Column 1: Logo & About -->
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h3>Topsyntoban Venture</h3>
+                        <p class="footer-tagline">Style, Comfort, Confidence</p>
+                    </div>
+                    <p class="footer-description">
+                        Your trusted destination for premium perfumes, cosmetics, and fashion essentials. Led by CEO Tope Oyedele, we bring quality and style to every Nigerian family.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link" title="Facebook" target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="footer-social-link" title="Instagram" target="_blank" rel="noopener">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="footer-social-link" title="TikTok" target="_blank" rel="noopener">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="weekly-models.html">Weekly Models</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Categories -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="shop.html?category=perfumes">Perfumes</a></li>
+                        <li><a href="shop.html?category=cosmetics">Cosmetics</a></li>
+                        <li><a href="shop.html?category=undies">Undies</a></li>
+                        <li><a href="shop.html?category=vests">Vests</a></li>
+                        <li><a href="shop.html?category=round-necks">Round Necks</a></li>
+                        <li><a href="shop.html?category=lingeries">Lingeries</a></li>
+                        <li><a href="shop.html?category=tights">Tights</a></li>
+                        <li><a href="shop.html?category=leggings">Leggings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Info -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <a href="https://wa.me/2348023148092">+234 802 314 8092</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone</strong>
+                                <a href="tel:+2348023148092">+234 802 314 8092</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Store Address</strong>
+                                <p>[Store Address - To be updated]</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-tie"></i>
+                            <div>
+                                <strong>CEO</strong>
+                                <p>Tope Oyedele</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2024 Topsyntoban Venture. All rights reserved. | CEO: Tope Oyedele
+                </p>
+                <div class="payment-methods">
+                    <span>We accept:</span>
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp Payments</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/2348023148092?text=Hello%20Topsyntoban%20Venture!%20I'm%20interested%20in%20your%20products."
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener"
+       title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

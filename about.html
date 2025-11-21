@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Topsyntoban Venture - Learn about our story, mission, and CEO Tope Oyedele">
+    <title>About Us - Topsyntoban Venture</title>
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .about-hero {
+            background: linear-gradient(135deg, var(--color-navy), var(--color-navy-light));
+            padding: 8rem 0 4rem;
+            text-align: center;
+            color: white;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .about-hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .ceo-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .ceo-container {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .ceo-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .ceo-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .ceo-content h2 {
+            font-size: 2.5rem;
+            color: var(--color-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .ceo-title {
+            font-size: 1.25rem;
+            color: var(--color-gold-primary);
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .ceo-bio {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--color-charcoal);
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-vision {
+            padding: 4rem 0;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .mv-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--color-gold-primary), var(--color-gold-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .mv-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--color-navy);
+        }
+
+        .mv-card p {
+            font-size: 1.0625rem;
+            line-height: 1.8;
+            color: var(--color-charcoal);
+        }
+
+        .values-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            color: var(--color-gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .value-item h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-navy);
+        }
+
+        .value-item p {
+            color: var(--color-grey-medium);
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--color-navy), var(--color-navy-light));
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 { font-size: 2rem; }
+            .ceo-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .ceo-content h2 { font-size: 2rem; }
+            .mv-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1 class="logo-text">Topsyntoban Venture</h1>
+                        <p class="logo-tagline">Style, Comfort, Confidence</p>
+                    </a>
+                </div>
+
+                <nav class="nav" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                        <li class="nav-item"><a href="weekly-models.html" class="nav-link">Weekly Models</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link active">About</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-icons">
+                    <div class="social-icons-header">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <span class="hamburger"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <div class="container">
+            <h1>About Topsyntoban Venture</h1>
+            <p>Style, Comfort, Confidence – All in One Place. We bring quality, affordability, and style to every Nigerian family.</p>
+        </div>
+    </section>
+
+    <section class="ceo-section">
+        <div class="container">
+            <div class="ceo-container">
+                <div class="ceo-image">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&h=700&fit=crop" alt="CEO Tope Oyedele - Topsyntoban Venture">
+                </div>
+                <div class="ceo-content">
+                    <h2>Tope Oyedele</h2>
+                    <p class="ceo-title">Founder & Chief Executive Officer</p>
+                    <p class="ceo-bio">
+                        Tope Oyedele founded Topsyntoban Venture with a simple yet powerful vision: to make premium fashion and beauty products accessible to every Nigerian family. With a passion for quality and a commitment to customer satisfaction, Tope has built Topsyntoban Venture into a trusted name in retail.
+                    </p>
+                    <p class="ceo-bio">
+                        "I believe that everyone deserves to look good, feel confident, and express their unique personality. At Topsyntoban Venture, we carefully curate every product to ensure it meets our high standards of quality while remaining affordable. Our customers are not just buyers—they are part of our family."
+                    </p>
+                    <p class="ceo-bio">
+                        Under Tope's leadership, Topsyntoban Venture has grown to offer a diverse range of products including perfumes, cosmetics, underwear, lingeries, and casual wear for men, women, and children. The company's innovative approach to customer service, including seamless WhatsApp ordering, has made shopping convenient and personalized.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-vision section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Mission & Vision</h2>
+            </div>
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>
+                        To provide high-quality, stylish, and comfortable fashion and beauty products at affordable prices, making premium essentials accessible to every family in Nigeria.
+                    </p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>
+                        To become Nigeria's most trusted destination for fashion and beauty products, known for exceptional quality, outstanding customer service, and innovative shopping experiences.
+                    </p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Our Promise</h3>
+                    <p>
+                        We promise to deliver authentic, quality products, personalized service, and an exceptional shopping experience that makes you feel valued and confident.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Core Values</h2>
+                <p class="section-subtitle">The principles that guide everything we do</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon"><i class="fas fa-award"></i></div>
+                    <h4>Quality First</h4>
+                    <p>We never compromise on the quality of our products. Every item is carefully selected and tested.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h4>Customer Care</h4>
+                    <p>Our customers are family. We provide personalized service and support at every step.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Integrity</h4>
+                    <p>We conduct business with honesty, transparency, and ethical practices at all times.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h4>Innovation</h4>
+                    <p>We embrace new ideas and technologies to improve your shopping experience continuously.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Experience the Difference?</h2>
+            <p>Join thousands of satisfied customers who trust Topsyntoban Venture</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="shop.html" class="btn btn-primary btn-lg">Start Shopping</a>
+                <a href="contact.html" class="btn btn-secondary btn-lg">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h3>Topsyntoban Venture</h3>
+                        <p class="footer-tagline">Style, Comfort, Confidence</p>
+                    </div>
+                    <p class="footer-description">Your trusted destination for premium fashion essentials.</p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fab fa-whatsapp"></i>
+                            <div><strong>WhatsApp</strong>
+                                <a href="https://wa.me/2348023148092">+234 802 314 8092</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2024 Topsyntoban Venture. All rights reserved. | CEO: Tope Oyedele</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2348023148092" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
